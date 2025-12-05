@@ -12,7 +12,8 @@ const config = getSharePointConfig();
 // Create an MCP server
 const server = new McpServer({
     name: "SharePoint MCP",
-    version: "1.0.0",
+    version: "1.0.0"
+}, {
     capabilities: {
         tools: {},
     }

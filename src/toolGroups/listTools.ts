@@ -80,7 +80,7 @@ export function registerListTools(server: McpServer, config: SharePointConfig): 
         {
             url: z.string().url().describe("URL of the SharePoint website"),
             listTitle: z.string().describe("Title of the SharePoint list"),
-            itemData: z.record(z.any()).describe("Key-value pairs of field names and their values for the new item")
+            itemData: z.record(z.string(), z.any()).describe("Key-value pairs of field names and their values for the new item")
         },
         async (params: CreateListItemParams) => {
             return await createListItem(params, config);
@@ -95,7 +95,7 @@ export function registerListTools(server: McpServer, config: SharePointConfig): 
             url: z.string().url().describe("URL of the SharePoint website"),
             listTitle: z.string().describe("Title of the SharePoint list"),
             itemId: z.number().int().positive().describe("ID of the item to update"),
-            itemData: z.record(z.any()).describe("Key-value pairs of field names and their values to update")
+            itemData: z.record(z.string(), z.any()).describe("Key-value pairs of field names and their values to update")
         },
         async (params: UpdateListItemParams) => {
             return await updateListItem(params, config);

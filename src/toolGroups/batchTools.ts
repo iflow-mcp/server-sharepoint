@@ -30,7 +30,7 @@ export function registerBatchTools(server: McpServer, config: SharePointConfig):
         {
             url: z.string().url().describe("URL of the SharePoint website"),
             listTitle: z.string().describe("Title of the SharePoint list"),
-            items: z.array(z.record(z.any())).describe("Array of objects containing field names and values for the new items")
+            items: z.array(z.record(z.string(), z.any())).describe("Array of objects containing field names and values for the new items")
         },
         async (params: BatchCreateListItemsParams) => {
             return await batchCreateListItems(params, config);
@@ -47,7 +47,7 @@ export function registerBatchTools(server: McpServer, config: SharePointConfig):
             items: z.array(
                 z.object({
                     id: z.number().int().positive().describe("ID of the item to update"),
-                    data: z.record(z.any()).describe("Key-value pairs of field names and values to update")
+                    data: z.record(z.string(), z.any()).describe("Key-value pairs of field names and values to update")
                 })
             ).describe("Array of objects containing item IDs and update data")
         },
